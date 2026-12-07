@@ -20,13 +20,14 @@ namespace dotnet9_TestAPI.Controllers
         private readonly IConfiguration _configuration;
         private readonly HotelBookingSystemDbContext _context;
         private readonly IEmailService _emailService; // Add this
+        private readonly IBookingService _bookingService;
 
-        public StripePaymentController(IConfiguration configuration, HotelBookingSystemDbContext context, IEmailService emailService)
+        public StripePaymentController(IConfiguration configuration, HotelBookingSystemDbContext context, IEmailService emailService, IBookingService bookingService)
         {
             _configuration = configuration;
             _context = context;
             _emailService = emailService;
-
+            _bookingService = bookingService;
             // Initialize the global Stripe configuration with your Secret Key from appsettings.json
             StripeConfiguration.ApiKey = _configuration["Stripe:SecretKey"];
         }
@@ -99,6 +100,8 @@ namespace dotnet9_TestAPI.Controllers
                     // Redirect URLs when the transaction completes
                     SuccessUrl = $"https://488865.xyz/booking-confirmation?checkIn={dto.CheckInDate}&checkOut={dto.CheckOutDate}&total={totalAmountHkd}&session_id={{CHECKOUT_SESSION_ID}}",
                     CancelUrl = "https://488865.xyz/hotels",
+                    //SuccessUrl = $"http://localhost:5173/booking-confirmation?checkIn={dto.CheckInDate}&checkOut={dto.CheckOutDate}&total={totalAmountHkd}&session_id={{CHECKOUT_SESSION_ID}}",
+                    //CancelUrl = "http://localhost:5173/hotels",
 
                     // Pass custom metadata metadata parameters so our webhook can read them later to run the SP!
                     Metadata = new Dictionary<string, string>
@@ -216,11 +219,11 @@ namespace dotnet9_TestAPI.Controllers
                         DateOnly checkOut = DateOnly.Parse(checkOutStr);
 
                         // 8. Dynamically locate your BookingService instance from the HTTP Context scope
-                        var bookingService = HttpContext.RequestServices.GetRequiredService<BookingService>();
+                        //var bookingService = HttpContext.RequestServices.GetRequiredService<BookingService>();
 
                         // 9. Call your stored procedure to save it to SQL!
                         Console.WriteLine("📢 [WEBHOOK] Invoking database service execution layer...");
-                        var bookingResult = await bookingService.CreateBookingAsync(
+                        var bookingResult = await _bookingService.CreateBookingAsync(
                             customer.CustomerId,
                             checkIn,
                             checkOut,

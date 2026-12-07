@@ -1,5 +1,5 @@
-﻿using ACXBookingSystem.Entities;
-using Anderson_Road.Entities;
+﻿//using ACXBookingSystem.Entities;
+//using Anderson_Road.Entities;
 using Anderson_Road.Models;
 using dotnet9_TestAPI.Entities.HotelBookingSystem;
 using dotnet9_TestAPI.Models;
@@ -188,6 +188,7 @@ namespace dotnet9_TestAPI.Controllers
             {
                 // 🔥 FIX: Match your actual endpoint path exactly!
                 RedirectUri = "https://488865.xyz/api/auth/google-success"
+                //RedirectUri = "http://localhost:5172/api/auth/google-success"
             };
 
             return Challenge(properties, GoogleDefaults.AuthenticationScheme);
@@ -326,6 +327,7 @@ namespace dotnet9_TestAPI.Controllers
 
                 // Safe structural bounce straight back to production frontend domain root
                 return Redirect($"https://488865.xyz/?token={token}");
+                //return Redirect($"http://localhost:5173/?token={token}");
             }
             catch (Exception ex)
             {
@@ -404,23 +406,23 @@ namespace dotnet9_TestAPI.Controllers
         private const string AllowedChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
 
         // Function to generate a random string token
-        public static string GenerateToken(int length)
-        {
-            if (length <= 0)
-                throw new ArgumentException("Length must be greater than zero.", nameof(length));
+        //public static string GenerateToken(int length)
+        //{
+        //    if (length <= 0)
+        //        throw new ArgumentException("Length must be greater than zero.", nameof(length));
 
-            // Using a cryptographic random number generator
-            using (var rng = new RNGCryptoServiceProvider())
-            {
-                var tokenBytes = new byte[length];
-                rng.GetBytes(tokenBytes);
+        //    // Using a cryptographic random number generator
+        //    using (var rng = new RNGCryptoServiceProvider())
+        //    {
+        //        var tokenBytes = new byte[length];
+        //        rng.GetBytes(tokenBytes);
 
-                // Convert bytes to a string using allowed characters
-                return new string(Enumerable.Range(0, length)
-                    .Select(i => AllowedChars[tokenBytes[i] % AllowedChars.Length])
-                    .ToArray());
-            }
-        }
+        //        // Convert bytes to a string using allowed characters
+        //        return new string(Enumerable.Range(0, length)
+        //            .Select(i => AllowedChars[tokenBytes[i] % AllowedChars.Length])
+        //            .ToArray());
+        //    }
+        //}
 
     }
 }

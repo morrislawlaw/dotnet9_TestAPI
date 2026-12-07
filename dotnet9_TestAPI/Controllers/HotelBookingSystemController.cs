@@ -17,10 +17,10 @@ namespace dotnet9_TestAPI.Controllers
     [ApiController]
     public class HotelBookingSystemController : ControllerBase
     {
-        private readonly BookingService _bookingService;
+        private readonly IBookingService _bookingService;
         private readonly HotelBookingSystemDbContext _context; // For direct EF Core table access
 
-        public HotelBookingSystemController(HotelBookingSystemDbContext context, BookingService bookingService)
+        public HotelBookingSystemController(HotelBookingSystemDbContext context, IBookingService bookingService)
         {
             _context = context;
             _bookingService = bookingService;
@@ -303,7 +303,7 @@ namespace dotnet9_TestAPI.Controllers
 
         [AllowAnonymous]
         [HttpPost("GetAvailableHotelsList")]
-        public async Task<IActionResult> GetAvailableHotelsList([FromBody] HotelSearchInputDto dto)
+        public async Task<ActionResult<List<AvailableHotelQueryResultDto>>> GetAvailableHotelsList([FromBody] HotelSearchInputDto dto)
         {
             if (dto == null || string.IsNullOrEmpty(dto.CheckInDate) || string.IsNullOrEmpty(dto.CheckOutDate))
             {

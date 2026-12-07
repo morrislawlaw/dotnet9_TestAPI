@@ -44,6 +44,7 @@ public partial class HotelBookingSystemDbContext : DbContext
     public DbSet<BookingReportDto> BookingReports { get; set; }   // for the VIEW
     public DbSet<BookingCreationResultDto> BookingCreationResults { get; set; }
     public DbSet<AvailableHotelQueryResultDto> AvailableHotelQueryResults { get; set; }
+    public DbSet<OperationResultDto> OperationResults { get; set; }
 
 
     //    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)

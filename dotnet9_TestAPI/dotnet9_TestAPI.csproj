@@ -8,6 +8,31 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Entities\ACXBookingSystem\**" />
+    <Compile Remove="Entities\Anderson_Road\**" />
+    <Compile Remove="Views\VisitRecords\**" />
+    <Content Remove="Entities\ACXBookingSystem\**" />
+    <Content Remove="Entities\Anderson_Road\**" />
+    <Content Remove="Views\VisitRecords\**" />
+    <EmbeddedResource Remove="Entities\ACXBookingSystem\**" />
+    <EmbeddedResource Remove="Entities\Anderson_Road\**" />
+    <EmbeddedResource Remove="Views\VisitRecords\**" />
+    <None Remove="Entities\ACXBookingSystem\**" />
+    <None Remove="Entities\Anderson_Road\**" />
+    <None Remove="Views\VisitRecords\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="Context\ACXBookingSystemDbContext.cs" />
+    <Compile Remove="Context\Anderson_RoadDbContext.cs" />
+    <Compile Remove="Controllers\VideoGameController.cs" />
+    <Compile Remove="Controllers\VisitRecordsController.cs" />
+    <Compile Remove="Controllers\WeatherForecastController.cs" />
+    <Compile Remove="VideoGame.cs" />
+    <Compile Remove="WeatherForecast.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.Google" Version="9.0.16" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="9.0.11" />

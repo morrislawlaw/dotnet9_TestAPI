@@ -1,5 +1,5 @@
-﻿using ACXBookingSystem.Entities;
-using Anderson_Road.Entities;
+﻿//using ACXBookingSystem.Entities;
+//using Anderson_Road.Entities;
 using dotnet9_TestAPI.Services;
 using HotelBookingSystem.Entities;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -15,18 +15,18 @@ using System.Text.Json.Serialization;
 var builder = WebApplication.CreateBuilder(args);
 
 // ===== Database Contexts =====
-builder.Services.AddDbContext<Anderson_RoadDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+//builder.Services.AddDbContext<Anderson_RoadDbContext>(options =>
+//    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-builder.Services.AddDbContext<ACXBookingSystemDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("ACXBookingSystemConnection")));
+//builder.Services.AddDbContext<ACXBookingSystemDbContext>(options =>
+//    options.UseSqlServer(builder.Configuration.GetConnectionString("SystemConnection")));
 
 builder.Services.AddDbContext<HotelBookingSystemDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("HotelBookingSystemConnection")));
 
 // ===== Services =====
-builder.Services.AddScoped<BookingService>();
-//builder.Services.AddHttpClient<EmailService>();
+//builder.Services.AddScoped<BookingService>();
+builder.Services.AddScoped<IBookingService, BookingService>();
 builder.Services.AddHttpClient<IEmailService, EmailService>();
 
 // ===== CORS Policy (Production Ready) =====
@@ -59,25 +59,6 @@ builder.Services.AddControllers()
 // ===== OpenAPI / Scalar =====
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddOpenApi();
-//builder.Services.AddOpenApi(options =>
-//{
-//    options.AddDocumentTransformer<BearerSecuritySchemeTransformer>();
-//    options.AddDocumentTransformer((document, context, ct) =>
-//    {
-//        document.Info.Title = "Hotel Booking API v2";
-//        return Task.CompletedTask;
-//    });
-//});
-
-//builder.Services.AddOpenApi(options =>
-//{
-//    options.AddDocumentTransformer<BearerSecuritySchemeTransformer>();
-//    options.AddDocumentTransformer((document, context, ct) =>
-//    {
-//        document.Info.Title = "Hotel Booking API v2";
-//        return Task.CompletedTask;
-//    });
-//});
 
 // ===== JWT Authentication =====
 var jwtSettings = builder.Configuration.GetSection("Jwt");

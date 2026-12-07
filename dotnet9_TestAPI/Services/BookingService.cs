@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace dotnet9_TestAPI.Services
 {
-    public class BookingService
+    public class BookingService : IBookingService
     {
         private readonly HotelBookingSystemDbContext _context;
 
@@ -153,7 +153,6 @@ namespace dotnet9_TestAPI.Services
         public IQueryable<BookingReportDto> GetBookingReport()
             => _context.Set<BookingReportDto>().AsNoTracking();   // Use Set<T>() instead
 
-
         public async Task<List<BookingReportDto>> GetBookingReportListAsync(string? statusFilter = null, DateOnly? fromDate = null, DateOnly? toDate = null)
         {
             var query = GetBookingReport();
@@ -173,11 +172,11 @@ namespace dotnet9_TestAPI.Services
                 .ToListAsync();
         }
 
-
         // Helper method
         public async Task<bool> BookingIDExists(int id)
         {
             return await _context.Bookings.AnyAsync(e => e.BookingId == id);
         }
+
     }
 }
